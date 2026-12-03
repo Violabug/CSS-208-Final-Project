@@ -17,6 +17,16 @@ router.get('/', function(req, res, next){
   }
 });
 
+//navigate to landing page
+router.get('/', function(req, res, next){
+  try {
+    res.render('landing', { title: 'Downtown Donuts', todos: results });
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
+  }
+});
+
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
     try {
