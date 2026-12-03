@@ -18,7 +18,7 @@ router.get('/', function(req, res, next){
 });
 
 //navigate to landing page
-router.get('/', function(req, res, next){
+router.get('/landing', function(req, res, next){
   try {
     res.render('landing', { title: 'Downtown Donuts', comments: results });
   } catch (error) {
@@ -27,22 +27,22 @@ router.get('/', function(req, res, next){
   }
 });
 
-router.post('/comment', function (req, res, next) {
-    const { task } = req.body;
-    try {
-      req.db.query('INSERT INTO comments (task) VALUES (?);', [task], (err, results) => {
-        if (err) {
-          console.error('Error adding todo:', err);
-          return res.status(500).send('Error adding todo');
-        }
-        console.log('Todo added successfully:', results);
-        // Redirect to the home page after adding
-        res.redirect('/');
-      });
-    } catch (error) {
-      console.error('Error adding todo:', error);
-      res.status(500).send('Error adding todo');
-    }
-});
+// router.post('/comment', function (req, res, next) {
+//     const { task } = req.body;
+//     try {
+//       req.db.query('INSERT INTO comments (task) VALUES (?);', [task], (err, results) => {
+//         if (err) {
+//           console.error('Error adding todo:', err);
+//           return res.status(500).send('Error adding todo');
+//         }
+//         console.log('Todo added successfully:', results);
+//         // Redirect to the home page after adding
+//         res.redirect('/');
+//       });
+//     } catch (error) {
+//       console.error('Error adding todo:', error);
+//       res.status(500).send('Error adding todo');
+//     }
+// });
 
 module.exports = router;
