@@ -18,9 +18,39 @@ router.get('/', function(req, res, next){
 });
 
 //navigate to landing page
-router.get('/landing', function(req, res, next){
+router.get('/landing', function(req, res){
   try {
-    res.render('landing', { title: 'Downtown Donuts', comments: results });
+    res.render('landing');
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
+  }
+});
+
+//navigate to about us page
+router.get('/about', function(req, res){
+  try {
+    res.render('about');
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
+  }
+});
+
+//navigate to menu page
+router.get('/menu', function(req, res){
+  try {
+    res.render('menu');
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
+  }
+});
+
+//navigate to reviews page
+router.get('/reviews', function(req, res){
+  try {
+    res.render('reviews');
   } catch (error) {
     console.error('Error fetching items:', error);
     res.status(500).send('Error fetching items');

@@ -17,11 +17,14 @@ html(lang="en")
                 form(method='POST' action='/landing')
                 button(type="submit") Landing Page
             nav
-                a(href="./about.pug") About Us
+                form(method='POST' action='/about')
+                button(type="submit") About Us
             nav
-                a(href="./menu.pug") Menu
+                form(method='POST' action='/menu')
+                button(type="submit") Menu
             nav
-                a(href="./reviews.pug") Reviews
+                form(method='POST' action='/reviews')
+                button(type="submit") Reviews
   
     main
       block content
