@@ -13,25 +13,15 @@ html(lang="en")
         a(href="/")
           img(src="./images/DD_DarkLogo.png" alt="Downtown Donuts Logo")
     section
-        nav
-            a(href="./landing.pug") Landing Page
+       nav
+            form(method='POST' action='/landing')
+            button(type="submit") Landing Page
         nav
             a(href="./about.pug") About Us
         nav
             a(href="./menu.pug") Menu
         nav
             a(href="./reviews.pug") Reviews
-        img(src="./images/DD_DarkLogo.png" alt="hi")
-        section
-            nav
-              form(method='POST' action='/landing')
-                button(type="submit") Landing Page
-            nav
-                a(href="./about.pug") About Us
-            nav
-                a(href="./menu.pug") Menu
-            nav
-                a(href="./reviews.pug") Reviews
 
   main
     block content
