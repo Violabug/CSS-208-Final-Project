@@ -1,5 +1,8 @@
-body {
-  padding: 50px;
+html, body {
+  margin: 0;
+  padding: 5px 5px;
+  width: 100%;
+  overflow-x: hidden;
   font: 14px "Montserrat Regular";
 }
 
@@ -11,8 +14,22 @@ h1 {
   font: 16px;
 }
 
-header img {
-  height: clamp(56px, 6vw, 106px);
+header .logo-box {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo-box {
+  background-color: #10291D;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  width: 100%;
+}
+
+.logo-box img {
+  height: clamp(56px, 10vw, 250px);
   width: auto;
   max-width: 100%;
   display: block;
