@@ -1,8 +1,20 @@
 body {
   padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  font: 14px "Montserrat Regular";
 }
 
-a {
-  color: #00B7FF;
+title {
+  font: "Italianno Regular";
 }
+
+h1 {
+  font: 16px;
+}
+
+header img {
+  height: clamp(56px, 6vw, 106px);
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+
