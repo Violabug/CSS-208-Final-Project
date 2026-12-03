@@ -2,14 +2,13 @@ extends layout
 
 block content
   h1 Comments
-  each val in todos
+  each val in comments
     section
       //comment body and timestamp
       
 
   hr
   h2 Leave Us A Review
-  form(method='POST' action='/create')
-    label(for='task') Task:
+  form(method='POST' action='/comment')
     input(type='text', name='task', id='task', required)
     button(type='submit') Post
