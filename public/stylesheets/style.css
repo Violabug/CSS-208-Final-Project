@@ -11,3 +11,10 @@ h1 {
   font: 16px;
 }
 
+header img {
+  height: clamp(56px, 6vw, 106px);
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+
