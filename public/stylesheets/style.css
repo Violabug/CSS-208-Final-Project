@@ -76,10 +76,13 @@ h2 {
 p {
   font-size: clamp(1rem, 1.2vw, 1.125rem);
   line-height: 1.6;
-
   margin: 0 auto 1rem;
 }
 
 .comment {
   border: 2px solid gray;
+}
+
+footer {
+  text-align: center;
 }
