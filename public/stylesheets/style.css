@@ -68,15 +68,16 @@ h1 {
 }
 
 h2 {
-
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  line-height: 1.25;
+  margin: 1.5rem 0 0.75rem;
 }
 
 p {
-  display: flex;
-  justify-content: center;
-  justify-self: center;
-  width: 60%;
-  align-self: center;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.6;
+
+  margin: 0 auto 1rem;
 }
 
 footer {
