@@ -80,6 +80,6 @@ p {
   margin: 0 auto 1rem;
 }
 
-footer {
-  /*maybe re-allign the footer to be left-justified*/
+.comment {
+  border: 2px solid gray;
 }

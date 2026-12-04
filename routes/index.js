@@ -48,12 +48,17 @@ router.get('/menu', function(req, res){
 });
 
 //navigate to reviews page
-router.get('/reviews', function(req, res){
+router.get('/reviews', async function(req, res) {
   try {
-    res.render('reviews');
+    const [comments] = await db.query(
+      'SELECT * FROM comments'
+    );
+    res.render('reviews', {
+      comments: comments
+    });
   } catch (error) {
-    console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
+    console.error(error);
+    res.status(500).send('Error fetching comments');
   }
 });
 

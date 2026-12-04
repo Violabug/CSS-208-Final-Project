@@ -2,10 +2,16 @@ extends layout
 
 block content
   h1 Comments
-  each val in comments
-    section
-      //comment body and timestamp
-      
+
+  if comments && comments.length
+    each val in comments
+      section
+        .comment
+          p= val.stamp
+          p= val.body
+  else
+    p No comments have been posted yet.
+      br Check back later or post your own below!
 
   hr
   h2 Leave Us A Review
