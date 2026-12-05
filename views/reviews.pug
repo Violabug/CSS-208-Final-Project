@@ -2,6 +2,11 @@ extends layout
 
 block content
   h1 Comments
+  h2 Leave Us A Review
+    form(method='POST' action='/comment')
+      textarea(name='message', id='message', maxlength='200', rows='4', cols='60', required)
+      button(type='submit') Post
+  hr
 
   if comments && comments.length
     each val in comments
@@ -11,9 +16,3 @@ block content
           p= val.body
   else
     p No comments have been posted yet. Check back later or post your own below!
-
-  hr
-  h2 Leave Us A Review
-  form(method='POST' action='/comment')
-    textarea(name='message', id='message', maxlength='200', rows='4', cols='100', required)
-    button(type='submit') Post
