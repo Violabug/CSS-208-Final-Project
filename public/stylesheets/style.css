@@ -83,16 +83,18 @@ p {
   border: 2px solid gray;
 }
 
-.menu-embed {
+.menu-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   width: 100%;
   margin: 1rem 0 2rem;
 }
 
-.pdf-viewer {
+.menu-page {
   width: 100%;
-  height: clamp(450px, 75vh, 850px);
-  border: 1px solid #f7c64a;
-  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
   display: block;
 }
 
