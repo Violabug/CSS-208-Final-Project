@@ -11,7 +11,6 @@ html, body {
   width: 100%;
   overflow-x: hidden;
   font: 14px "Montserrat Regular";
-  background-color: #f7f7f7;
 }
 
 title {
@@ -55,7 +54,7 @@ nav {
 
 main {
   flex: 1;
-  width: min(80%, 140ch);
+  width: min(50%, 140ch);
   margin: 0 auto;
   padding: 1.5rem 0;
 }
@@ -102,6 +101,39 @@ p {
   width: clamp(80%, 50vw, 75ch);
   height: auto;
   display: block;
+}
+
+.menu-page-content {
+  text-align: center;
+}
+
+.menu-page-content p {
+  text-align: center;
+}
+
+.order-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.order-btn {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  background-color: #10291D;
+  color: #f7c64a;
+  border: 2px solid #10291D;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.order-btn:hover,
+.order-btn:focus-visible {
+  background-color: #f7c64a;
+  color: #10291D;
 }
 
 .site-footer {
