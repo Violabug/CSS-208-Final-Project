@@ -230,6 +230,14 @@ p {
   cursor: pointer;
 }
 
+.comment {
+  border: 1px solid #7D8290;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.85rem;
+  background-color: #f7f7f7;
+}
+
 .site-footer {
   width: 100%;
   margin-top: auto;
