@@ -89,14 +89,14 @@ p {
 .menu-pages {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1.5rem;
   width: 100%;
   margin: 1rem 0 2rem;
 }
 
 .menu-page {
-  width: 100%;
-  max-width: 100%;
+  width: clamp(80%, 50vw, 75ch);
   height: auto;
   display: block;
 }
