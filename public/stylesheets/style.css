@@ -198,6 +198,36 @@ p {
   color: #10291D;
 }
 
+.review-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.review-textarea {
+  width: 100%;
+  min-height: 5.5rem;
+  height: 5.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid #10291D;
+  background-color: #f7f7f7;
+  color: #10291D;
+  font: inherit;
+  resize: vertical;
+}
+
+.review-textarea:focus-visible {
+  outline: 2px solid #f7c64a;
+  outline-offset: 2px;
+}
+
+.review-submit {
+  align-self: flex-end;
+  margin-top: 0.6rem;
+  cursor: pointer;
+}
+
 .site-footer {
   width: 100%;
   margin-top: auto;

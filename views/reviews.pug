@@ -2,10 +2,10 @@ extends layout
 
 block content
   h1 Comments
-  h2 Leave Us A Review
-    form(method='POST' action='/comment')
-      textarea(name='message', id='message', maxlength='200', rows='4', cols='60', required)
-      button(type='submit') Post
+  h2 Leave Us A Review...We'd love to hear from you
+  form(method='POST' action='/comment')
+      textarea.review-textarea(name='message', id='message', maxlength='200', rows='2', cols='60', required)
+      button.order-btn.review-submit(type='submit') Post
   hr
 
   if comments && comments.length
