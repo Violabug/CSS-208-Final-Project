@@ -54,9 +54,15 @@ nav {
 
 main {
   flex: 1;
-  width: min(50%, 140ch);
+  width: clamp(300px, 50vw, 140ch);;
   margin: 0 auto;
   padding: 1.5rem 0;
+}
+
+@media (max-width: 700px) {
+  main {
+    width: 92%;
+  }
 }
 
 h1 {
