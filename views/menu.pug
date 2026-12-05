@@ -3,4 +3,10 @@ extends layout
 block content
     h1 Menu
     
-    
+    p.
+        Explore our fresh daily donuts and coffee offerings below, or 
+        #[a(href="/images/menu.pdf", target="_blank", rel="noopener") open the full menu PDF in a new tab].
+
+    section.menu-embed(aria-label="Downtown Donuts PDF Menu")
+        object.pdf-viewer(data="/files/menu.pdf", type="application/pdf", title="Downtown Donuts Menu PDF")
+            p Your browser cannot display the embedded PDF. #[a(href="/files/menu.pdf") Download the menu here].

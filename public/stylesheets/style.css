@@ -83,6 +83,19 @@ p {
   border: 2px solid gray;
 }
 
+.menu-embed {
+  width: 100%;
+  margin: 1rem 0 2rem;
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: clamp(450px, 75vh, 850px);
+  border: 1px solid #f7c64a;
+  border-radius: 8px;
+  display: block;
+}
+
 footer {
   text-align: center;
 }
