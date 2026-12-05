@@ -64,20 +64,20 @@ router.get('/reviews', async function(req, res) {
 });
 
 router.post('/comment', function (req, res, next) {
-    const { task } = req.body;
+    const { message } = req.body;
     try {
-      req.db.query('INSERT INTO comments (task) VALUES (?);', [task], (err, results) => {
+      req.db.query('INSERT INTO comments (body) VALUES (?);', [message], (err, results) => {
         if (err) {
-          console.error('Error adding todo:', err);
-          return res.status(500).send('Error adding todo');
+          console.error('Error adding comment:', err);
+          return res.status(500).send('Error adding comment');
         }
-        console.log('Todo added successfully:', results);
+        console.log('Comment added successfully:', results);
         // Redirect to the home page after adding
         res.redirect('/');
       });
     } catch (error) {
-      console.error('Error adding todo:', error);
-      res.status(500).send('Error adding todo');
+      console.error('Error adding comment:', error);
+      res.status(500).send('Error adding comment');
     }
 });
 

@@ -10,11 +10,10 @@ block content
           p= val.stamp
           p= val.body
   else
-    p No comments have been posted yet.
-    p Check back later or post your own below!
+    p No comments have been posted yet. Check back later or post your own below!
 
   hr
   h2 Leave Us A Review
   form(method='POST' action='/comment')
-    textarea(name='task', id='task', maxlength='200', required)
+    textarea(name='message', id='message', maxlength='200', rows='4', cols='100', required)
     button(type='submit') Post
