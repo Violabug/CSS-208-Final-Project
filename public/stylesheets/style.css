@@ -41,7 +41,6 @@ nav {
   padding-bottom: 10px;
   justify-content: center;
   outline: 2px solid grey;
-  /*add noticable outlines around each button*/
 }
 
 #navigation {
@@ -81,10 +80,10 @@ p {
 
 .comment {
   border: 2px solid gray;
-  width: 50%;
   display: block;
   justify-content: center;
   text-align: center;
+  /*condense the comment box to about half of its current width*/
 }
 
 .menu-pages {
