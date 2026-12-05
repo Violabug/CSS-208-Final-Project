@@ -50,34 +50,35 @@ router.get('/menu', function(req, res){
 //navigate to reviews page
 router.get('/reviews', async function(req, res) {
   try {
-    const [comments] = await db.query(
-      'SELECT * FROM comments'
-    );
-    res.render('reviews', {
-      comments: comments
+    req.db.query('SELECT * FROM comments;', (err, results) => {
+      if (err) {
+        console.error('Error fetching comments:', err);
+        return res.status(500).send('Error fetching comments');
+      }
+      res.render('reviews', { title: 'Downtown Donuts', comments: results });
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).send('Error fetching comments');
+    console.error('Error fetching items:', error);
+    res.status(500).send('Error fetching items');
   }
 });
 
-// router.post('/comment', function (req, res, next) {
-//     const { task } = req.body;
-//     try {
-//       req.db.query('INSERT INTO comments (task) VALUES (?);', [task], (err, results) => {
-//         if (err) {
-//           console.error('Error adding todo:', err);
-//           return res.status(500).send('Error adding todo');
-//         }
-//         console.log('Todo added successfully:', results);
-//         // Redirect to the home page after adding
-//         res.redirect('/');
-//       });
-//     } catch (error) {
-//       console.error('Error adding todo:', error);
-//       res.status(500).send('Error adding todo');
-//     }
-// });
+router.post('/comment', function (req, res, next) {
+    const { task } = req.body;
+    try {
+      req.db.query('INSERT INTO comments (task) VALUES (?);', [task], (err, results) => {
+        if (err) {
+          console.error('Error adding todo:', err);
+          return res.status(500).send('Error adding todo');
+        }
+        console.log('Todo added successfully:', results);
+        // Redirect to the home page after adding
+        res.redirect('/');
+      });
+    } catch (error) {
+      console.error('Error adding todo:', error);
+      res.status(500).send('Error adding todo');
+    }
+});
 
 module.exports = router;
