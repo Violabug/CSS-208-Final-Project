@@ -12,6 +12,7 @@ html, body {
   overflow-x: hidden;
   font: 14px "Montserrat Regular";
   scrollbar-gutter: stable;
+  background-color: #f7f7f7;
 }
 
 title {
@@ -51,9 +52,9 @@ header .logo-box {
 }
 
 .logo-link:focus-visible {
-  outline: 2px solid #f7c64a;
+  outline: 2px solid #f7f7f7;
   outline-offset: 4px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 #navigation {
@@ -100,8 +101,7 @@ nav a:hover,
 nav a:focus-visible {
   background-color: #10291D;
   color: #f7c64a;
-  outline: 2px solid #10291D;
-  outline-offset: -4px;
+  outline: none;
 }
 
 nav a:active {
@@ -154,7 +154,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0;
   width: 100%;
   margin: 1rem 0 2rem;
 }
@@ -184,9 +184,10 @@ p {
 .order-btn {
   display: inline-block;
   padding: 0.65rem 1.4rem;
-  background-color: #10291D;
-  color: #f7c64a;
+  background-color: #f7c64a;
+  color: #10291D;
   border: 2px solid #10291D;
+  border-radius: 6px;
   font-weight: 700;
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -194,8 +195,8 @@ p {
 
 .order-btn:hover,
 .order-btn:focus-visible {
-  background-color: #f7c64a;
-  color: #10291D;
+  background-color: #10291D;
+  color: #f7c64a;
 }
 
 .review-form {
@@ -207,8 +208,7 @@ p {
 
 .review-textarea {
   width: 100%;
-  min-height: 5.5rem;
-  height: 5.5rem;
+  height: 3.2rem;
   padding: 0.65rem 0.75rem;
   border: 2px solid #10291D;
   background-color: #f7f7f7;
@@ -223,7 +223,9 @@ p {
 }
 
 .review-submit {
-  align-self: flex-end;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
   margin-top: 0.6rem;
   cursor: pointer;
 }
