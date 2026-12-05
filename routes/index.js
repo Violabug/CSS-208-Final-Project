@@ -72,8 +72,8 @@ router.post('/comment', function (req, res, next) {
           return res.status(500).send('Error adding comment');
         }
         console.log('Comment added successfully:', results);
-        // Redirect to the home page after adding
-        res.redirect('/');
+        // Reload page after adding
+        res.redirect('/reviews');
       });
     } catch (error) {
       console.error('Error adding comment:', error);
