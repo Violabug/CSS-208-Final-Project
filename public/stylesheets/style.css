@@ -50,7 +50,7 @@ nav {
 
 main {
   flex: 1;
-  width: min(90%, 160ch);
+  width: min(80%, 140ch);
   margin: 0 auto;
   padding: 1.5rem 0;
 }
