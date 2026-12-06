@@ -71,7 +71,7 @@ browser to view the application.
 ### Consistent template structure and styling
 - The views/reviews.pug uses section.comment elements for both server-rendered and dynamically appended comments so existing comment styles apply uniformly.
 ### 
-- 
+- As inspired by other modern websites, we used a common header featuring the logo and navigation bar as the main pinaccle of our website's design.
 ###
 - 
 
