@@ -58,6 +58,6 @@ stuff
 stuff
 
 ## Citations
-- The conceptual outlining and debugging was aided by Gemini and Copilot
-- The designing and color scheme was provided by the Downtown Donuts Brand Guidelines
-- All other knowledge provided by Stack Overflow and the CS 208 Course Materials
+- The conceptual outlining and debugging was aided by Google Gemini and Copilot.
+- The designing and color scheme was provided by the Downtown Donuts Brand Guidelines.
+- All other knowledge provided by Stack Overflow and the CS 208 Course Materials.

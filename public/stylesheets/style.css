@@ -121,6 +121,49 @@ main {
   }
 }
 
+.landing-page {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -1.5rem;
+    min-height: calc(100vh - 140px);
+    background-image: url('/images/homepgimage.webp');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+}
+
+.landing-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #10291D59; /* ~35% opacity Deep Forest Green */
+    z-index: 0;
+    pointer-events: none;
+}
+
+.landing-content {
+    position: relative;
+    z-index: 1;
+    width: clamp(300px, 50vw, 140ch);
+    margin: 0 auto;
+    padding: 1.5rem 0;
+    color: #F7F7F7;
+    text-align: center;
+    text-shadow: 0 2px 6px #000000CC;
+}
+
+@media (max-width: 700px) {
+    .landing-content {
+        width: 92%;
+    }
+}
+
 h1 {
   font-size: clamp(1.75rem, 4vw, 3rem);
   line-height: 1.15;
