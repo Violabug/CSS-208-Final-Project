@@ -3,9 +3,10 @@ extends layout
 block content
     h1 Comments
     h2 Leave Us A Review...We'd love to hear from you
-    form(method='POST' action='/comment')
+    form#reviewForm(method='POST' action='/comment')
         textarea.review-textarea(name='message', id='message', maxlength='200', rows='3', cols='50', required)
         button.order-btn.review-submit(type='submit') Post
+    p#formStatus(role='status', aria-live='polite')
     hr
 
     if comments && comments.length
@@ -16,6 +17,7 @@ block content
                     p= val.body
         if totalComments > comments.length
             button#loadMoreBtn(type='button') Load More
+        p#loadMoreStatus(role='status', aria-live='polite')
     else
         p No comments have been posted yet. Check back later or post your own below!
 
@@ -46,6 +48,33 @@ block content
                     }
                 } catch (err) {
                     console.error(err);
+                    const statusEl = document.getElementById('loadMoreStatus');
+                    if (statusEl) statusEl.textContent = 'Could not load more comments right now.';
                 }
+            });
+        }
+
+        const reviewForm = document.getElementById('reviewForm');
+        const messageInput = document.getElementById('message');
+        const submitBtn = reviewForm ? reviewForm.querySelector('button[type="submit"]') : null;
+        const formStatus = document.getElementById('formStatus');
+        let isSubmitting = false;
+
+        if (reviewForm && messageInput) {
+            reviewForm.addEventListener('submit', (e) => {
+                if (isSubmitting) {
+                    e.preventDefault();
+                    return;
+                }
+                const trimmed = messageInput.value.trim();
+                if (!trimmed) {
+                    e.preventDefault();
+                    messageInput.value = '';
+                    messageInput.reportValidity();
+                    return;
+                }
+                messageInput.value = trimmed;
+                isSubmitting = true;
+                if (submitBtn) submitBtn.disabled = true;
             });
         }
