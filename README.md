@@ -69,11 +69,14 @@ browser to view the application.
 ## Design Decisions
 
 ### Consistent template structure and styling
-- The views/reviews.pug uses section.comment elements for both server-rendered and dynamically appended comments so existing comment styles apply uniformly.
-### 
-- 
-###
-- 
+- Choice: Shared a single layout.pug base template across views alongside unified global CSS rules for typography, headings, and page containers instead of duplicating markup or per-page stylesheets.
+- Why: Keeps visual hierarchy, spacing, and branding uniform across every route while making site-wide adjustments faster and less error-prone during development.
+### Fluid Typography & Responsive Width Clamping
+- Choice: Used CSS clamp() for headings, body text, and the main content column (width: clamp(300px, 50vw, 140ch)) rather than fixed pixel widths.
+- Why: Prevents text lines from stretching awkwardly wide on large desktop monitors or overflowing on mobile screens, maintaining comfortable reading line lengths across all viewports without writing dozens of media queries.
+### Footer Pinning with Flex Column + 3-Column Grid
+- Choice: Made html, body a vertical flex container with margin-top: auto on .site-footer and a 3-column CSS Grid (.footer-sections) instead of fixed positioning or manual spacing.
+- Why: Keeps the footer anchored cleanly at the bottom of short pages without floating over content or leaving awkward gaps on taller pages, while organizing store info neatly across three balanced columns.
 
 ## Edge Cases
 
