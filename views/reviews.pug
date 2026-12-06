@@ -2,8 +2,10 @@ extends layout
 
 block content
     h1 Comments
-    h2 Leave Us A Review...We'd love to hear from you
+
     form#reviewForm(method='POST' action='/comment')
+        h2 
+            label(for='message') Leave Us A Review...We'd love to hear from you
         textarea.review-textarea(name='message', id='message', maxlength='200', rows='3', cols='50', required)
         button.order-btn.review-submit(type='submit') Post
     p#formStatus(role='status', aria-live='polite')
