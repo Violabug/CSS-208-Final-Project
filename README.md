@@ -69,13 +69,6 @@ browser to view the application.
 ## Design Decisions
 
 ### Consistent template structure and styling
-<<<<<<< HEAD
-- The views/reviews.pug uses section.comment elements for both server-rendered and dynamically appended comments so existing comment styles apply uniformly.
-### 
-- 
-###
-- 
-=======
 - Choice: Shared a single layout.pug base template across views alongside unified global CSS rules for typography, headings, and page containers instead of duplicating markup or per-page stylesheets.
 - Why: Keeps visual hierarchy, spacing, and branding uniform across every route while making site-wide adjustments faster and less error-prone during development.
 - Choice: Shared a single layout.pug base template across views alongside unified
@@ -92,11 +85,13 @@ viewports without writing dozens of media queries.
 ### Footer Pinning with Flex Column + 3-Column Grid
 - Choice: Made html, body a vertical flex container with margin-top: auto on .site-footer and a 3-column CSS Grid (.footer-sections) instead of fixed positioning or manual spacing.
 - Why: Keeps the footer anchored cleanly at the bottom of short pages without floating over content or leaving awkward gaps on taller pages, while organizing store info neatly across three balanced columns.
->>>>>>> fa55e5af826ca2191b1a59d63d64dc7f9712b5e7
 
 ## Edge Cases
 
-stuff
+- Server or API Unreachable: Caught network/fetch failures and non-OK responses on the client (and database/route errors on the Express server) so the page stays intact and displays a clear, user-friendly status message instead of crashing or breaking the UI.
+- Whitespace-Only Comment: Trimmed submitted text with .trim() and validated length before sending or inserting into MariaDB, rejecting blank or whitespace-only submissions with a clear validation message rather than saving empty comments.
+- Extremely Long Input (e.g., 10,000 Characters): Enforced a maximum character limit on both the form input/validation logic and database schema/query handling, rejecting or truncating oversized input cleanly with feedback instead of causing layout overflow or database errors.
+- Rapid Double-Click on Submit: Disabled the submit button and guarded the submission handler with an in-flight/submitting state flag as soon as a request starts, re-enabling it only after the request completes or fails to prevent duplicate entries.
 
 ## Challenges & Learnings
 
