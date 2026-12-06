@@ -14,38 +14,38 @@ block content
                 section.comment
                     p= val.stamp
                     p= val.body
-    if totalComments > 10
-        button#loadMoreBtn(type='button') Load More
+        if totalComments > comments.length
+            button#loadMoreBtn(type='button') Load More
     else
         p No comments have been posted yet. Check back later or post your own below!
 
     script.
         let offset = 10;
 
-    const loadMoreBtn = document.getElementById('loadMoreBtn');
-    const commentsContainer = document.getElementById('commentsContainer');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const commentsContainer = document.getElementById('commentsContainer');
 
-    if(loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', async () => {
-        try {
-            const response = await fetch(`/api/comments?offset=${offset}`);
-            const data = await response.json();
+        if (loadMoreBtn) {
+            loadMoreBtn.addEventListener('click', async () => {
+                try {
+                    const response = await fetch(`/api/comments?offset=${offset}`);
+                    const data = await response.json();
 
-            data.comments.forEach(comment => {
-            const section = document.createElement('section');
+                    data.comments.forEach(comment => {
+                        const section = document.createElement('section');
 
-            section.classList.add('comment');
-            section.innerHTML = `<p>${comment.stamp}</p> <p>${comment.body}</p>`;
-            commentsContainer.appendChild(section);
-    });
+                        section.classList.add('comment');
+                        section.innerHTML = `<p>${comment.stamp}</p> <p>${comment.body}</p>`;
+                        commentsContainer.appendChild(section);
+                    });
 
-          offset += data.comments.length;
+                    offset += data.comments.length;
 
-    if(offset >= data.total){
-        loadMoreBtn.style.display = 'none';
+                    if (offset >= data.total) {
+                        loadMoreBtn.style.display = 'none';
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            });
         }
-        } catch(err){
-            console.error(err);
-        }
-        });
-    }

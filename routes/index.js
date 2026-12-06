@@ -48,7 +48,7 @@ router.get('/menu', function(req, res){
 });
 
 //navigate to reviews page
-router.get('/reviews', async function(req, res) {
+router.get('/reviews', function(req, res) {
   const limit = 10;
   try {
     req.db.query('SELECT * FROM comments ORDER BY stamp DESC LIMIT ?;', [limit], (err, results) => {
@@ -56,15 +56,19 @@ router.get('/reviews', async function(req, res) {
         console.error('Error fetching comments:', err);
         return res.status(500).send('Error fetching comments');
       }
-      res.render('reviews', { title: 'Downtown Donuts', comments: results });
-    });
 
-    req.db.query('SELECT COUNT(*) AS total FROM comments', (countErr, countResults) => {
-      if (countErr) {
-        console.error('Error counting comments', countErr);
-        return res.status(500).send('Error counting comments');
-      }
-      res.render('reviews', {title: 'Downtown Donuts', comments: results, totalComments: countResults[0].total});
+      req.db.query('SELECT COUNT(*) AS total FROM comments;', (countErr, countResults) => {
+        if (countErr) {
+          console.error('Error counting comments:', countErr);
+          return res.status(500).send('Error counting comments');
+        }
+
+        res.render('reviews', {
+          title: 'Downtown Donuts',
+          comments: results,
+          totalComments: countResults[0].total
+        });
+      });
     });
   } catch (error) {
     console.error('Error fetching items:', error);
