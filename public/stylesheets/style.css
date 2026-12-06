@@ -238,6 +238,23 @@ p {
   background-color: #f7f7f7;
 }
 
+#loadMoreBtn {
+    display: block;
+    margin: 1rem auto 0;
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    color: #10291D;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#loadMoreBtn:hover,
+#loadMoreBtn:focus-visible {
+    color: #f7c64a;
+    text-decoration: underline;
+}
+
 .site-footer {
   width: 100%;
   margin-top: auto;
