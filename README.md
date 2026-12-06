@@ -71,11 +71,6 @@ browser to view the application.
 ### Consistent template structure and styling
 - Choice: Shared a single layout.pug base template across views alongside unified global CSS rules for typography, headings, and page containers instead of duplicating markup or per-page stylesheets.
 - Why: Keeps visual hierarchy, spacing, and branding uniform across every route while making site-wide adjustments faster and less error-prone during development.
-- Choice: Shared a single layout.pug base template across views alongside unified
-global CSS rules for typography, headings, and page containers instead of duplicating
-markup or per-page stylesheets.
-- Why: Keeps visual hierarchy, spacing, and branding uniform across every route
-while making site-wide adjustments faster and less error-prone during development.
 ### Fluid Typography & Responsive Width Clamping
 - Choice: Used CSS clamp() for headings, body text, and the main content column (width:
 clamp(300px, 50vw, 140ch)) rather than fixed pixel widths.
